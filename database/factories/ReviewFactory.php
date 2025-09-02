@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+    use Carbon\Carbon;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Review>
@@ -14,17 +15,23 @@ class ReviewFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition(): array
-    {
-        return [
-            'book_id' => null,
-            'review' => fake()->paragraph(6),
-            'rating' => fake()->numberBetween(1, 5),
-            'created_at' => fake()->dateTimeBetween('-2 year '),
-            'updated_at' => fake()->dateTimeBetween('created_at'),
 
+        public function definition(): array
+    {
+
+        $created = fake()->dateTimeBetween('2022-01-01', 'now');
+        $updated = fake()->dateTimeThisYear();
+
+        return [
+            'book_id'    => null,
+            'review'     => fake()->paragraph(6),
+            'rating'     => fake()->numberBetween(1, 5),
+            'created_at' => $created,
+            'updated_at' => $updated,
         ];
     }
+
+
     public function good(): ReviewFactory|Factory
     {
         return $this->state(function(array $attributes){

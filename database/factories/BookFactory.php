@@ -16,11 +16,13 @@ class BookFactory extends Factory
      */
     public function definition(): array
     {
+        $created = fake()->dateTimeBetween('2022-01-01', 'now');
+        $updated = fake()->dateTimeBetween($created, 'now');;
         return [
            'title' => fake()->sentence(3),
             'author' => fake()->name,
-            'created_at' => fake()->dateTimeBetween('-2 year '),
-            'updated_at' => fake()->dateTimeBetween('created_at'),
+            'created_at' =>$created,
+            'updated_at' =>$updated
 
         ];
     }
